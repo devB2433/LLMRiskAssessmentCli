@@ -1,0 +1,1698 @@
+{
+  "version": "3.0",
+  "language": "en",
+  "last_updated": "2026-03-04",
+  "description": "Extended Security Risks Assessment (English)",
+  "extended_risks": [
+    {
+      "id": "MODEL01",
+      "name": "Model Poisoning",
+      "category": "model_security",
+      "severity": "Critical",
+      "enabled": true,
+      "description": "Attackers inject malicious data during training to compromise model behavior",
+      "assessment_questions": [
+        {
+          "question": "Are training data sources trustworthy?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses the trustworthiness of training data sources to prevent malicious data poisoning attacks that compromise model behavior.",
+          "hints": []
+        },
+        {
+          "question": "Is there a data validation and cleaning process?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there are processes to validate and clean training data, filtering out malicious or low-quality data.",
+          "hints": []
+        },
+        {
+          "question": "Is model behavior monitored for anomalies?",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether model behavior is monitored for anomalies to detect model poisoning or degradation in a timely manner.",
+          "hints": []
+        },
+        {
+          "question": "Is there model version control and rollback mechanism?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether model versions can be tracked and rolled back to previous safe versions when issues are discovered.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "MODEL02",
+      "name": "Adversarial Examples",
+      "category": "model_security",
+      "severity": "High",
+      "enabled": true,
+      "description": "Carefully crafted inputs designed to fool the model",
+      "assessment_questions": [
+        {
+          "question": "Has the model been tested against adversarial example attacks?",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether adversarial example attacks have been tested to verify model robustness against carefully crafted malicious inputs.",
+          "hints": []
+        },
+        {
+          "question": "Is there input validation and anomaly detection?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether inputs are validated and anomalous patterns detected to prevent adversarial example attacks.",
+          "hints": []
+        },
+        {
+          "question": "Is adversarial training used to enhance robustness?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether adversarial training techniques are used to improve model robustness by training on adversarial examples.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "MODEL03",
+      "name": "Model Inversion",
+      "category": "model_security",
+      "severity": "High",
+      "enabled": true,
+      "description": "Attackers reconstruct training data by querying the model",
+      "assessment_questions": [
+        {
+          "question": "Does model output contain excessive information?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether model outputs leak excessive information that could be used by attackers to reconstruct training data.",
+          "hints": []
+        },
+        {
+          "question": "Is differential privacy technology used?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether differential privacy techniques are used to protect training data and prevent model inversion attacks.",
+          "hints": []
+        },
+        {
+          "question": "Is model query frequency limited?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether query frequency is limited to prevent attackers from inferring training data through numerous queries.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "OPS01",
+      "name": "Deployment Security",
+      "category": "operations",
+      "severity": "High",
+      "enabled": true,
+      "description": "Security of AI system deployment environment",
+      "assessment_questions": [
+        {
+          "question": "Is the deployment environment isolated?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the deployment environment is isolated from other systems to prevent lateral attacks and privilege escalation.",
+          "hints": []
+        },
+        {
+          "question": "Is container security scanning used?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether container images are scanned for security vulnerabilities to ensure deployment environment security.",
+          "hints": []
+        },
+        {
+          "question": "Are network access controls in place?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether network access controls are implemented to restrict network access to the AI system.",
+          "hints": []
+        },
+        {
+          "question": "Are dependencies and patches regularly updated?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether dependency libraries and security patches are regularly updated to fix known vulnerabilities.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "OPS02",
+      "name": "Monitoring",
+      "category": "operations",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Real-time monitoring of AI system operation",
+      "assessment_questions": [
+        {
+          "question": "Are model performance metrics monitored?",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether model performance metrics (such as accuracy, latency) are monitored to detect performance degradation in a timely manner.",
+          "hints": []
+        },
+        {
+          "question": "Are there anomalous behavior alerts?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is an anomalous behavior alerting mechanism to notify promptly when anomalies are detected.",
+          "hints": []
+        },
+        {
+          "question": "Are all API calls logged?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether all API calls are logged for auditing and troubleshooting purposes.",
+          "hints": []
+        },
+        {
+          "question": "Is there a real-time monitoring dashboard?",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is a real-time monitoring dashboard to visualize system status and key metrics.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "OPS03",
+      "name": "Model Drift",
+      "category": "operations",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Model performance degradation over time",
+      "assessment_questions": [
+        {
+          "question": "Are model performance changes monitored?",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether model performance changes over time are monitored to detect model drift.",
+          "hints": []
+        },
+        {
+          "question": "Is there a model retraining mechanism?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is a mechanism to retrain the model when model drift is detected.",
+          "hints": []
+        },
+        {
+          "question": "Are data distribution changes tracked?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether changes in input data distribution are tracked, which is the primary cause of model drift.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "PRIVACY01",
+      "name": "Data Privacy",
+      "category": "privacy",
+      "severity": "Critical",
+      "enabled": true,
+      "description": "Protection of user personal data",
+      "assessment_questions": [
+        {
+          "question": "Does it comply with GDPR/CCPA requirements?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the system complies with data privacy regulations such as GDPR and CCPA.",
+          "hints": []
+        },
+        {
+          "question": "Is user consent obtained for data usage?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether explicit consent is obtained from users before using their data, meeting privacy regulation requirements.",
+          "hints": []
+        },
+        {
+          "question": "Is the data minimization principle implemented?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether only the minimum data necessary to complete tasks is collected and used.",
+          "hints": []
+        },
+        {
+          "question": "Is there a data deletion mechanism?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether personal data can be deleted upon user request, meeting the right to be forgotten requirement.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "PRIVACY02",
+      "name": "Cross-border Data Transfer",
+      "category": "privacy",
+      "severity": "High",
+      "enabled": true,
+      "description": "Compliance with cross-border data transfer regulations",
+      "assessment_questions": [
+        {
+          "question": "Does it involve cross-border data transfer?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether data is transferred to other countries or regions, which may face data localization requirements.",
+          "hints": []
+        },
+        {
+          "question": "Does it comply with data localization requirements?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the system complies with data localization requirements in specific jurisdictions.",
+          "hints": []
+        },
+        {
+          "question": "Are there data transfer agreements?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether cross-border data transfers have legal data transfer agreements (such as Standard Contractual Clauses).",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "COMPLIANCE01",
+      "name": "Regulatory Compliance",
+      "category": "compliance",
+      "severity": "High",
+      "enabled": true,
+      "description": "Compliance with AI-related laws and regulations",
+      "assessment_questions": [
+        {
+          "question": "Are applicable AI regulations understood?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether you understand the regulations and standards applicable to your AI system (such as EU AI Act).",
+          "hints": []
+        },
+        {
+          "question": "Is there a compliance review process?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is a regular compliance review process to ensure continued compliance with regulatory requirements.",
+          "hints": []
+        },
+        {
+          "question": "Is the AI decision-making process recorded?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the AI decision-making process is recorded to meet explainability and audit requirements.",
+          "hints": []
+        },
+        {
+          "question": "Is there a human review mechanism?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether critical AI decisions have human review to ensure decision reasonableness.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "BCP01",
+      "name": "Business Continuity",
+      "category": "business",
+      "severity": "High",
+      "enabled": true,
+      "description": "Disaster recovery and business continuity planning",
+      "assessment_questions": [
+        {
+          "question": "Is there a disaster recovery plan?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is a disaster recovery plan to quickly restore business when the AI system fails.",
+          "hints": []
+        },
+        {
+          "question": "Are there backup models?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there are backup models that can be switched to when the primary model fails.",
+          "hints": []
+        },
+        {
+          "question": "Has failover been tested?",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the failover process has been tested to verify the effectiveness of backup solutions.",
+          "hints": []
+        },
+        {
+          "question": "Are RTO and RPO clearly defined?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether Recovery Time Objective (RTO) and Recovery Point Objective (RPO) are clearly defined.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "BCP02",
+      "name": "Vendor Lock-in",
+      "category": "business",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Risks of dependency on specific vendors",
+      "assessment_questions": [
+        {
+          "question": "Is there dependency on a single vendor?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is excessive dependency on a single AI vendor, creating vendor lock-in risk.",
+          "hints": []
+        },
+        {
+          "question": "Is there a migration plan?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is a plan to migrate to other vendors or platforms when needed.",
+          "hints": []
+        },
+        {
+          "question": "Is data exportable?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether data can be exported to facilitate migration to other platforms.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "ETHICS01",
+      "name": "Bias and Fairness",
+      "category": "ethics",
+      "severity": "High",
+      "enabled": true,
+      "description": "Algorithmic bias and discriminatory outcomes",
+      "assessment_questions": [
+        {
+          "question": "Has the model been tested for bias?",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the model has been tested for performance across different populations to detect algorithmic bias and discriminatory outcomes.",
+          "hints": []
+        },
+        {
+          "question": "Is training data sufficiently representative?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether training data adequately represents all groups to avoid bias from data imbalance.",
+          "hints": []
+        },
+        {
+          "question": "Are there fairness metrics?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether fairness metrics are defined and monitored to quantify model fairness.",
+          "hints": []
+        },
+        {
+          "question": "Are there bias mitigation measures?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there are measures to mitigate detected bias, such as resampling, reweighting, or post-processing adjustments.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "ETHICS02",
+      "name": "Transparency",
+      "category": "ethics",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Explainability and transparency of AI decisions",
+      "assessment_questions": [
+        {
+          "question": "Are AI decisions explainable?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the AI decision-making process can be explained to users and stakeholders.",
+          "hints": []
+        },
+        {
+          "question": "Is decision rationale provided?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether users are provided with the rationale and reasoning behind AI decisions.",
+          "hints": []
+        },
+        {
+          "question": "Do users know they are interacting with AI?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether users are clearly informed that they are interacting with an AI system, not a human.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "ETHICS03",
+      "name": "Accountability",
+      "category": "ethics",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Responsibility and accountability for AI systems",
+      "assessment_questions": [
+        {
+          "question": "Is the AI system owner clearly defined?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the person responsible for the AI system is clearly designated for accountability when issues arise.",
+          "hints": []
+        },
+        {
+          "question": "Is there an incident response process?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is an incident response process for AI system issues to handle problems quickly.",
+          "hints": []
+        },
+        {
+          "question": "Is there insurance coverage?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is insurance coverage for potential losses and liabilities caused by the AI system.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY01",
+      "name": "Third-party Model Risks",
+      "category": "supply_chain",
+      "severity": "High",
+      "enabled": true,
+      "description": "Security risks of using third-party pre-trained models",
+      "assessment_questions": [
+        {
+          "question": "Are third-party model sources verified?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the source and trustworthiness of third-party pre-trained models are verified.",
+          "hints": []
+        },
+        {
+          "question": "Is model security tested?",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the security of third-party models is tested to detect backdoors and vulnerabilities.",
+          "hints": []
+        },
+        {
+          "question": "Is there model auditing?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether security audits are conducted on third-party models to assess their risks.",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY02",
+      "name": "External API Dependency",
+      "category": "supply_chain",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Risks of depending on external AI APIs",
+      "assessment_questions": [
+        {
+          "question": "Is there an API backup plan?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether there is a backup plan when depending on external AI APIs to prevent API unavailability.",
+          "hints": []
+        },
+        {
+          "question": "Is API availability monitored?",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether the availability and performance of external AI APIs are monitored.",
+          "hints": []
+        },
+        {
+          "question": "Is there SLA guarantee?",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "This question assesses whether external AI APIs have Service Level Agreement (SLA) guarantees for availability and performance.",
+          "hints": []
+        }
+      ]
+    }
+  ]
+}

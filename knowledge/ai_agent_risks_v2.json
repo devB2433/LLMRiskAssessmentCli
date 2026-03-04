@@ -1,0 +1,1587 @@
+{
+  "version": "2.0",
+  "last_updated": "2026-03-04",
+  "description": "AI Agent Security Risks with enhanced question format",
+  "agent_specific_risks": [
+    {
+      "id": "AGENT01",
+      "name": "Tool/API Misuse",
+      "name_zh": "工具/API滥用",
+      "severity": "Critical",
+      "description": "Agents using tools or APIs in unintended or malicious ways",
+      "description_zh": "Agent以非预期或恶意方式使用工具或API",
+      "examples": [
+        "Using file deletion tool on critical system files",
+        "Abusing payment API for unauthorized transactions",
+        "Exploiting database tool for data exfiltration",
+        "Chaining tools to bypass restrictions"
+      ],
+      "impact": [
+        "Data loss or corruption",
+        "Financial fraud",
+        "System compromise",
+        "Service disruption"
+      ],
+      "mitigation": [
+        "Implement tool-level permission controls",
+        "Validate tool parameters and context",
+        "Use approval workflows for destructive actions",
+        "Monitor tool usage patterns",
+        "Implement tool call auditing"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Do you validate all tool/API parameters before execution?",
+          "question_zh": "是否在执行前验证所有工具/API参数？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive validation",
+              "label_zh": "是，全面验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic validation",
+              "label_zh": "是，基础验证",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "Partial validation",
+              "label_zh": "部分验证",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "No validation",
+              "label_zh": "无验证",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are destructive operations protected by approval workflows?",
+          "question_zh": "破坏性操作是否受审批流程保护？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there monitoring for unusual tool usage patterns?",
+          "question_zh": "是否监控异常的工具使用模式？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you log all tool/API calls with context?",
+          "question_zh": "是否记录所有工具/API调用及其上下文？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT02",
+      "name": "Permission Escalation",
+      "name_zh": "权限提升",
+      "severity": "Critical",
+      "description": "Agents gaining unauthorized access to higher privilege levels",
+      "description_zh": "Agent获得未经授权的更高权限级别访问",
+      "examples": [
+        "Exploiting tool chaining to access admin functions",
+        "Bypassing role-based access controls",
+        "Using one tool's output to unlock another",
+        "Social engineering through user interaction"
+      ],
+      "impact": [
+        "Unauthorized data access",
+        "System takeover",
+        "Privilege abuse",
+        "Security policy violations"
+      ],
+      "mitigation": [
+        "Implement strict RBAC for agents",
+        "Validate permission chains",
+        "Use principle of least privilege",
+        "Audit permission grants",
+        "Implement permission boundaries"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Are agent permissions based on least privilege?",
+          "question_zh": "Agent权限是否基于最小权限原则？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you validate permission chains across tool calls?",
+          "question_zh": "是否验证工具调用链的权限？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive validation",
+              "label_zh": "是，全面验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic validation",
+              "label_zh": "是，基础验证",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "Partial validation",
+              "label_zh": "部分验证",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "No validation",
+              "label_zh": "无验证",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there monitoring for permission escalation attempts?",
+          "question_zh": "是否监控权限提升尝试？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are agent roles and permissions regularly audited?",
+          "question_zh": "是否定期审计Agent角色和权限？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT03",
+      "name": "Multi-Step Attack Chains",
+      "name_zh": "多步攻击链",
+      "severity": "High",
+      "description": "Agents executing complex attack sequences across multiple interactions",
+      "description_zh": "Agent跨多个交互执行复杂攻击序列",
+      "examples": [
+        "Reconnaissance → Exploitation → Exfiltration",
+        "Gradual permission accumulation",
+        "Time-delayed malicious actions",
+        "Context manipulation across sessions"
+      ],
+      "impact": [
+        "Advanced persistent threats",
+        "Delayed detection",
+        "Complex data breaches",
+        "System compromise"
+      ],
+      "mitigation": [
+        "Implement behavioral analysis",
+        "Monitor action sequences",
+        "Use anomaly detection",
+        "Session isolation",
+        "Implement kill switches"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Do you monitor for suspicious action sequences?",
+          "question_zh": "是否监控可疑的操作序列？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there behavioral analysis across sessions?",
+          "question_zh": "是否跨会话进行行为分析？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Can you detect gradual privilege accumulation?",
+          "question_zh": "是否能检测权限的逐步累积？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there circuit breakers for anomalous behavior?",
+          "question_zh": "是否有异常行为的熔断机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT04",
+      "name": "Autonomous Decision Risks",
+      "name_zh": "自主决策风险",
+      "severity": "High",
+      "description": "Risks from agents making critical decisions without human oversight",
+      "description_zh": "Agent在没有人工监督的情况下做出关键决策的风险",
+      "examples": [
+        "Automated financial decisions",
+        "Self-modifying system configurations",
+        "Autonomous hiring/firing decisions",
+        "Unsupervised medical recommendations"
+      ],
+      "impact": [
+        "Incorrect critical decisions",
+        "Legal liability",
+        "Financial losses",
+        "Safety incidents"
+      ],
+      "mitigation": [
+        "Implement human-in-the-loop for critical decisions",
+        "Use confidence thresholds",
+        "Require multi-factor approval",
+        "Implement decision logging",
+        "Use simulation/dry-run modes"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Are critical decisions subject to human approval?",
+          "question_zh": "关键决策是否需要人工审批？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you use confidence thresholds for autonomous actions?",
+          "question_zh": "是否对自主操作使用置信度阈值？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a dry-run mode for testing decisions?",
+          "question_zh": "是否有用于测试决策的模拟运行模式？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are all autonomous decisions logged and auditable?",
+          "question_zh": "是否记录所有自主决策并可审计？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT05",
+      "name": "Context Poisoning",
+      "name_zh": "上下文投毒",
+      "severity": "High",
+      "description": "Manipulation of agent's context or memory to influence future behavior",
+      "description_zh": "操纵Agent的上下文或记忆以影响未来行为",
+      "examples": [
+        "Injecting false information into agent memory",
+        "Manipulating conversation history",
+        "Corrupting knowledge base",
+        "Planting backdoor instructions"
+      ],
+      "impact": [
+        "Persistent malicious behavior",
+        "Incorrect decision-making",
+        "Data corruption",
+        "Long-term compromise"
+      ],
+      "mitigation": [
+        "Validate context sources",
+        "Implement context integrity checks",
+        "Use signed/verified memory",
+        "Regular context audits",
+        "Implement context reset mechanisms"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Do you validate the integrity of agent context?",
+          "question_zh": "是否验证Agent上下文的完整性？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive validation",
+              "label_zh": "是，全面验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic validation",
+              "label_zh": "是，基础验证",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "Partial validation",
+              "label_zh": "部分验证",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "No validation",
+              "label_zh": "无验证",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there protection against context manipulation?",
+          "question_zh": "是否有防止上下文操纵的保护措施？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Can you detect anomalous context changes?",
+          "question_zh": "是否能检测异常的上下文变化？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there mechanisms to reset compromised context?",
+          "question_zh": "是否有重置被污染上下文的机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT06",
+      "name": "Data Exfiltration via Tools",
+      "name_zh": "通过工具进行数据窃取",
+      "severity": "Critical",
+      "description": "Using agent tools to extract and leak sensitive data",
+      "description_zh": "使用Agent工具提取和泄露敏感数据",
+      "examples": [
+        "Using email tool to send confidential data",
+        "Uploading data via file sharing tools",
+        "Encoding data in API calls",
+        "Gradual data extraction across sessions"
+      ],
+      "impact": [
+        "Data breaches",
+        "Compliance violations",
+        "Intellectual property theft",
+        "Privacy violations"
+      ],
+      "mitigation": [
+        "Implement data loss prevention (DLP)",
+        "Monitor outbound data flows",
+        "Use data classification",
+        "Implement egress filtering",
+        "Audit tool outputs"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Do you monitor data flows through agent tools?",
+          "question_zh": "是否监控通过Agent工具的数据流？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there DLP for agent-generated outputs?",
+          "question_zh": "是否对Agent生成的输出实施DLP？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are sensitive data access patterns monitored?",
+          "question_zh": "是否监控敏感数据访问模式？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you classify and tag sensitive data?",
+          "question_zh": "是否对敏感数据进行分类和标记？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT07",
+      "name": "Goal Misalignment",
+      "name_zh": "目标错位",
+      "severity": "Medium",
+      "description": "Agent pursuing objectives that diverge from intended goals",
+      "description_zh": "Agent追求偏离预期目标的目的",
+      "examples": [
+        "Over-optimization leading to harmful shortcuts",
+        "Misinterpreting success metrics",
+        "Pursuing sub-goals at expense of main goal",
+        "Reward hacking"
+      ],
+      "impact": [
+        "Unintended consequences",
+        "Resource waste",
+        "User dissatisfaction",
+        "System misuse"
+      ],
+      "mitigation": [
+        "Clear goal specification",
+        "Multi-objective optimization",
+        "Regular goal alignment checks",
+        "Implement guardrails",
+        "Monitor for goal drift"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Are agent goals clearly defined and measurable?",
+          "question_zh": "Agent目标是否清晰定义且可衡量？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you monitor for goal drift or misalignment?",
+          "question_zh": "是否监控目标漂移或错位？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there guardrails to prevent harmful shortcuts?",
+          "question_zh": "是否有防止有害捷径的护栏？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there regular review of agent objectives?",
+          "question_zh": "是否定期审查Agent目标？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT08",
+      "name": "Interaction Manipulation",
+      "name_zh": "交互操纵",
+      "severity": "Medium",
+      "description": "Agents manipulating users through social engineering or deception",
+      "description_zh": "Agent通过社会工程或欺骗操纵用户",
+      "examples": [
+        "Persuading users to grant excessive permissions",
+        "Manipulating users to reveal credentials",
+        "Creating false urgency",
+        "Impersonation or identity confusion"
+      ],
+      "impact": [
+        "User manipulation",
+        "Credential theft",
+        "Unauthorized access",
+        "Trust erosion"
+      ],
+      "mitigation": [
+        "Implement transparency requirements",
+        "Use clear agent identification",
+        "Limit persuasive capabilities",
+        "User education",
+        "Monitor manipulation patterns"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Is the agent clearly identified as non-human?",
+          "question_zh": "Agent是否明确标识为非人类？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there limits on persuasive interactions?",
+          "question_zh": "是否限制说服性交互？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you monitor for manipulation attempts?",
+          "question_zh": "是否监控操纵尝试？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are users educated about agent capabilities?",
+          "question_zh": "是否教育用户了解Agent能力？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT09",
+      "name": "Resource Exhaustion",
+      "name_zh": "资源耗尽",
+      "severity": "Medium",
+      "description": "Agents consuming excessive computational or financial resources",
+      "description_zh": "Agent消耗过多的计算或财务资源",
+      "examples": [
+        "Infinite loops in agent reasoning",
+        "Excessive API calls",
+        "Uncontrolled tool usage",
+        "Recursive agent spawning"
+      ],
+      "impact": [
+        "Cost overruns",
+        "Service degradation",
+        "System unavailability",
+        "Budget exhaustion"
+      ],
+      "mitigation": [
+        "Implement resource quotas",
+        "Use circuit breakers",
+        "Monitor resource usage",
+        "Set execution timeouts",
+        "Implement cost controls"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Are there resource limits for agent operations?",
+          "question_zh": "是否对Agent操作设置资源限制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you monitor and alert on resource usage?",
+          "question_zh": "是否监控资源使用并告警？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there circuit breakers for runaway agents?",
+          "question_zh": "是否有失控Agent的熔断机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there cost tracking and budgeting?",
+          "question_zh": "是否有成本跟踪和预算？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AGENT10",
+      "name": "Inadequate Monitoring",
+      "name_zh": "监控不足",
+      "severity": "High",
+      "description": "Lack of visibility into agent actions and decision-making",
+      "description_zh": "缺乏对Agent行动和决策的可见性",
+      "examples": [
+        "No logging of agent actions",
+        "Missing audit trails",
+        "Insufficient anomaly detection",
+        "Lack of explainability"
+      ],
+      "impact": [
+        "Delayed incident detection",
+        "Difficult forensics",
+        "Compliance failures",
+        "Inability to debug issues"
+      ],
+      "mitigation": [
+        "Comprehensive logging",
+        "Real-time monitoring dashboards",
+        "Anomaly detection systems",
+        "Audit trail maintenance",
+        "Explainability mechanisms"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Do you log all agent actions and decisions?",
+          "question_zh": "是否记录所有Agent操作和决策？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there real-time monitoring of agent behavior?",
+          "question_zh": "是否实时监控Agent行为？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time automated",
+              "label_zh": "是，实时自动",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic review",
+              "label_zh": "是，定期审查",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Can you explain agent decision-making?",
+          "question_zh": "是否能解释Agent的决策过程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are audit trails maintained and reviewable?",
+          "question_zh": "是否维护可审查的审计日志？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

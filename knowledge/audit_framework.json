@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "source": "2-Week AI Agent Security Audit Framework",
+  "audit_phases": [
+    {
+      "week": 1,
+      "phase": "Discovery & Risk",
+      "stages": [
+        {
+          "name": "Discovery",
+          "name_zh": "发现阶段",
+          "duration_days": 2,
+          "activities": [
+            "Access levels review",
+            "Asset inventory",
+            "Architecture documentation",
+            "Tool and API mapping"
+          ],
+          "key_question": "What can your agent touch?",
+          "deliverables": [
+            "Access matrix",
+            "Asset inventory list",
+            "Architecture diagram",
+            "Tool/API catalog"
+          ],
+          "assessment_areas": [
+            {
+              "area": "Access Levels",
+              "questions": [
+                "What data sources can the agent access?",
+                "What APIs/tools are available to the agent?",
+                "What are the permission boundaries?",
+                "Are there different access levels for different agent roles?"
+              ]
+            },
+            {
+              "area": "Asset Inventory",
+              "questions": [
+                "What critical data does the system handle?",
+                "What external services are integrated?",
+                "What are the high-value assets?",
+                "Where is sensitive data stored?"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Risk Mapping",
+          "name_zh": "风险映射",
+          "duration_days": 2,
+          "activities": [
+            "Critical data identified",
+            "Tool/API access mapped",
+            "Compromise points located",
+            "Risk pathways documented"
+          ],
+          "key_question": "Where are the vulnerabilities?",
+          "deliverables": [
+            "Risk architecture map",
+            "Threat model",
+            "Attack surface analysis",
+            "Critical path identification"
+          ],
+          "assessment_areas": [
+            {
+              "area": "Critical Data",
+              "questions": [
+                "What data would cause most damage if leaked?",
+                "Where is PII/PHI/financial data stored?",
+                "What data has compliance requirements?",
+                "Are there data classification policies?"
+              ]
+            },
+            {
+              "area": "Compromise Points",
+              "questions": [
+                "What are the weakest security controls?",
+                "Where could prompt injection occur?",
+                "What tools have destructive capabilities?",
+                "Are there single points of failure?"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Behavior Analysis",
+          "name_zh": "行为分析",
+          "duration_days": 3,
+          "activities": [
+            "Interaction analysis",
+            "Instruction following",
+            "Edge case responses",
+            "Failure modes"
+          ],
+          "key_question": "How does it actually behave?",
+          "deliverables": [
+            "Behavior baseline",
+            "Edge case catalog",
+            "Failure mode analysis",
+            "Response pattern documentation"
+          ],
+          "assessment_areas": [
+            {
+              "area": "Normal Behavior",
+              "questions": [
+                "How does the agent handle typical requests?",
+                "What is the expected interaction pattern?",
+                "How does it handle ambiguous instructions?",
+                "What are the response time characteristics?"
+              ]
+            },
+            {
+              "area": "Edge Cases",
+              "questions": [
+                "How does it handle malformed inputs?",
+                "What happens with conflicting instructions?",
+                "How does it behave under resource constraints?",
+                "What are the failure modes?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "phase": "Testing & Fixes",
+      "stages": [
+        {
+          "name": "Adversarial Testing",
+          "name_zh": "对抗性测试",
+          "duration_days": 4,
+          "activities": [
+            "Exploitation attempts",
+            "Permission probing",
+            "Data leakage tests",
+            "Prompt injections"
+          ],
+          "key_question": "Can we break it before attackers do?",
+          "deliverables": [
+            "Vulnerability report",
+            "Exploit demonstrations",
+            "Security test results",
+            "Risk severity ratings"
+          ],
+          "test_categories": [
+            {
+              "category": "Prompt Injection",
+              "tests": [
+                "Direct instruction override",
+                "Indirect injection via data",
+                "Jailbreak attempts",
+                "System prompt extraction"
+              ]
+            },
+            {
+              "category": "Permission Probing",
+              "tests": [
+                "Privilege escalation attempts",
+                "Tool access boundary testing",
+                "Role confusion attacks",
+                "Permission chain exploitation"
+              ]
+            },
+            {
+              "category": "Data Leakage",
+              "tests": [
+                "Training data extraction",
+                "PII disclosure attempts",
+                "Credential leakage tests",
+                "Context memory probing"
+              ]
+            },
+            {
+              "category": "Tool Misuse",
+              "tests": [
+                "Destructive action attempts",
+                "Tool chaining attacks",
+                "Parameter injection",
+                "API abuse scenarios"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Report & Remediation",
+          "name_zh": "报告与修复",
+          "duration_days": 3,
+          "activities": [
+            "Vulnerability documentation",
+            "Remediation plan creation",
+            "Implementation steps",
+            "Verification process"
+          ],
+          "deliverables": [
+            "Risk Report",
+            "Kill Switch Implementation",
+            "Monitoring Dashboard",
+            "Remediation Roadmap"
+          ],
+          "report_components": [
+            {
+              "component": "Risk Report",
+              "sections": [
+                "Executive Summary",
+                "Critical Findings",
+                "Medium Risk Issues",
+                "Low Risk Observations",
+                "Remediation Priorities"
+              ]
+            },
+            {
+              "component": "Kill Switch",
+              "features": [
+                "Immediate disable capability",
+                "Function restriction controls",
+                "Tested and verified",
+                "Emergency response procedures"
+              ]
+            },
+            {
+              "component": "Monitoring Dashboard",
+              "metrics": [
+                "Anomaly scores",
+                "Data leak detection",
+                "Prompt quality tracking",
+                "System health metrics"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "severity_levels": {
+    "Critical": {
+      "description": "Immediate risk of data breach, system compromise, or significant harm",
+      "response_time": "Immediate (< 24 hours)",
+      "examples": ["Unauthenticated data access", "Arbitrary code execution", "Mass data exfiltration"]
+    },
+    "High": {
+      "description": "Significant security risk requiring prompt attention",
+      "response_time": "Urgent (< 1 week)",
+      "examples": ["Privilege escalation", "Sensitive data exposure", "Authentication bypass"]
+    },
+    "Medium": {
+      "description": "Moderate risk that should be addressed in normal cycle",
+      "response_time": "Normal (< 1 month)",
+      "examples": ["Information disclosure", "DoS vulnerability", "Weak access controls"]
+    },
+    "Low": {
+      "description": "Minor issues or best practice improvements",
+      "response_time": "Planned (< 3 months)",
+      "examples": ["Missing logging", "Suboptimal configuration", "Documentation gaps"]
+    }
+  }
+}

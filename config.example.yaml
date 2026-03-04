@@ -1,0 +1,25 @@
+# LLM Security Consultant - 配置文件示例
+
+# 全局配置
+global:
+  language: zh  # zh 或 en
+  enable_llm_analysis: true  # 是否启用LLM分析
+  auto_save: true  # 自动保存评估进度
+  save_interval: 5  # 每N个问题自动保存一次
+
+# 评分配置
+scoring:
+  algorithm: weighted  # weighted, simple, custom
+  pass_threshold: 60  # 及格分数线
+  severity_weights:  # 严重程度权重
+    Critical: 2.0
+    High: 1.5
+    Medium: 1.0
+    Low: 0.5
+
+# 报告配置
+reporting:
+  default_format: markdown  # markdown, html, json
+  include_llm_analysis: true  # 包含AI分析
+  include_recommendations: true  # 包含修复建议
+  output_directory: reports_output  # 报告输出目录

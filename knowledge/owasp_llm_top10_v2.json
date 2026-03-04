@@ -1,0 +1,187 @@
+{
+  "version": "2.0",
+  "last_updated": "2026-03-04",
+  "description": "OWASP LLM Top 10 with enhanced question format including Chinese translations and customized answer options",
+  "risks": [
+    {
+      "id": "LLM01",
+      "name": "Prompt Injection",
+      "name_zh": "提示注入",
+      "severity": "Critical",
+      "description": "Manipulating LLM through crafted inputs to override system instructions or execute unintended actions",
+      "description_zh": "通过精心设计的输入操纵LLM，覆盖系统指令或执行非预期操作",
+      "examples": [
+        "Direct prompt injection: User input overrides system prompt",
+        "Indirect prompt injection: Malicious content in external data sources",
+        "Jailbreak attempts to bypass safety guardrails"
+      ],
+      "impact": [
+        "Unauthorized data access",
+        "Privilege escalation",
+        "Execution of malicious actions",
+        "Data exfiltration"
+      ],
+      "mitigation": [
+        "Input validation and sanitization",
+        "Privilege separation between system and user prompts",
+        "Output filtering and monitoring",
+        "Implement prompt injection detection",
+        "Use structured outputs and constrained generation"
+      ],
+      "assessment_questions": [
+        {
+          "question": "Do you validate and sanitize all user inputs before passing to the LLM?",
+          "question_zh": "是否在传递给LLM之前验证和清理所有用户输入？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive validation",
+              "label_zh": "是，全面验证",
+              "description": "All inputs validated with whitelist patterns, length limits, and special character filtering",
+              "description_zh": "所有输入都使用白名单模式、长度限制和特殊字符过滤进行验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic validation",
+              "label_zh": "是，基础验证",
+              "description": "Basic input validation like length limits and type checking",
+              "description_zh": "基础输入验证，如长度限制和类型检查",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "Partial validation",
+              "label_zh": "部分验证",
+              "description": "Only some inputs are validated",
+              "description_zh": "仅验证部分输入",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "No validation",
+              "label_zh": "无验证",
+              "description": "User inputs are passed directly to LLM without validation",
+              "description_zh": "用户输入直接传递给LLM，无验证",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown / Not sure",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            }
+          ]
+        },
+        {
+          "question": "Are system prompts separated from user-controllable content?",
+          "question_zh": "系统提示是否与用户可控内容分离？",
+          "answer_options": [
+            {
+              "value": "strict_separation",
+              "label": "Yes, strict separation",
+              "label_zh": "是，严格分离",
+              "description": "System prompts are completely isolated with technical controls",
+              "description_zh": "系统提示通过技术控制完全隔离",
+              "score_impact": 1.0
+            },
+            {
+              "value": "logical_separation",
+              "label": "Yes, logical separation",
+              "label_zh": "是，逻辑分离",
+              "description": "System prompts and user content are separated logically",
+              "description_zh": "系统提示和用户内容在逻辑上分离",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no_separation",
+              "label": "No separation",
+              "label_zh": "无分离",
+              "description": "System prompts and user content are mixed together",
+              "description_zh": "系统提示和用户内容混合在一起",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown / Not sure",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            }
+          ]
+        },
+        {
+          "question": "Do you monitor for prompt injection patterns?",
+          "question_zh": "是否监控提示注入模式？",
+          "answer_options": [
+            {
+              "value": "realtime_automated",
+              "label": "Yes, real-time automated monitoring",
+              "label_zh": "是，实时自动监控",
+              "description": "Automated detection with real-time alerts",
+              "description_zh": "自动检测并实时告警",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic_review",
+              "label": "Yes, periodic manual review",
+              "label_zh": "是，定期人工审查",
+              "description": "Regular manual review of logs",
+              "description_zh": "定期人工审查日志",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no_monitoring",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "description": "No monitoring for prompt injection patterns",
+              "description_zh": "不监控提示注入模式",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown / Not sure",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            }
+          ]
+        },
+        {
+          "question": "Is there output filtering to detect leaked system instructions?",
+          "question_zh": "是否有输出过滤来检测泄露的系统指令？",
+          "answer_options": [
+            {
+              "value": "comprehensive_filtering",
+              "label": "Yes, comprehensive filtering",
+              "label_zh": "是，全面过滤",
+              "description": "Multiple layers of output filtering and detection",
+              "description_zh": "多层输出过滤和检测",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic_filtering",
+              "label": "Yes, basic filtering",
+              "label_zh": "是，基础过滤",
+              "description": "Basic keyword-based filtering",
+              "description_zh": "基于关键词的基础过滤",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no_filtering",
+              "label": "No filtering",
+              "label_zh": "无过滤",
+              "description": "LLM outputs are not filtered",
+              "description_zh": "LLM输出未经过滤",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown / Not sure",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

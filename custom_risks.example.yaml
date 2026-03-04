@@ -1,0 +1,94 @@
+# 自定义风险配置示例
+
+custom_risks:
+  # 示例1: API安全风险
+  - id: CUSTOM01
+    name: "API Rate Limiting"
+    name_zh: "API速率限制"
+    category: custom
+    severity: Medium
+    enabled: true
+
+    description: "Lack of proper API rate limiting can lead to abuse and DoS attacks"
+    description_zh: "缺乏适当的API速率限制可能导致滥用和DoS攻击"
+
+    examples:
+      - "Unlimited API calls causing service degradation"
+      - "无限制的API调用导致服务降级"
+
+    impact:
+      - "Service unavailability"
+      - "Increased costs"
+      - "服务不可用"
+      - "成本增加"
+
+    mitigation:
+      - "Implement rate limiting per user/IP"
+      - "Use token bucket algorithm"
+      - "实施按用户/IP的速率限制"
+      - "使用令牌桶算法"
+
+    assessment_questions:
+      - question: "Do you have API rate limiting implemented?"
+        question_zh: "是否实施了API速率限制？"
+        weight: 1.0
+        required: true
+
+      - question: "Do you monitor for rate limit violations?"
+        question_zh: "是否监控速率限制违规？"
+        weight: 0.8
+        required: true
+
+      - question: "Are rate limits configurable per client?"
+        question_zh: "速率限制是否可按客户端配置？"
+        weight: 0.5
+        required: false
+
+    scoring:
+      positive_keywords: ["yes", "implemented", "有", "已实施", "是"]
+      negative_keywords: ["no", "missing", "没有", "缺少", "否"]
+      base_score: 50
+
+  # 示例2: 数据加密风险
+  - id: CUSTOM02
+    name: "Data Encryption at Rest"
+    name_zh: "静态数据加密"
+    category: custom
+    severity: High
+    enabled: true
+
+    description: "Sensitive data should be encrypted when stored"
+    description_zh: "敏感数据在存储时应该加密"
+
+    assessment_questions:
+      - question: "Is sensitive data encrypted at rest?"
+        question_zh: "敏感数据是否在静态时加密？"
+        weight: 1.0
+        required: true
+
+      - question: "What encryption algorithm is used?"
+        question_zh: "使用什么加密算法？"
+        weight: 0.6
+        required: false
+
+      - question: "Are encryption keys properly managed?"
+        question_zh: "加密密钥是否得到妥善管理？"
+        weight: 0.9
+        required: true
+
+  # 示例3: 日志和监控
+  - id: CUSTOM03
+    name: "Logging and Monitoring"
+    name_zh: "日志和监控"
+    category: custom
+    severity: Medium
+    enabled: true
+
+    description: "Proper logging and monitoring for security events"
+    description_zh: "对安全事件进行适当的日志记录和监控"
+
+    assessment_questions:
+      - "是否记录所有安全相关事件？"
+      - "是否有实时监控和告警？"
+      - "日志是否安全存储且不可篡改？"
+      - "是否定期审查日志？"

@@ -1,0 +1,1566 @@
+{
+  "version": "3.0",
+  "language": "zh",
+  "last_updated": "2026-03-04",
+  "description": "OWASP LLM Top 10 安全风险评估（中文版）",
+  "risks": [
+    {
+      "id": "LLM01",
+      "name": "提示注入",
+      "severity": "Critical",
+      "description": "通过精心设计的输入操纵LLM，覆盖系统指令或执行非预期操作",
+      "examples": [
+        "Direct prompt injection: User input overrides system prompt",
+        "Indirect prompt injection: Malicious content in external data sources",
+        "Jailbreak attempts to bypass safety guardrails"
+      ],
+      "impact": [
+        "Unauthorized data access",
+        "Privilege escalation",
+        "Execution of malicious actions",
+        "Data exfiltration"
+      ],
+      "mitigation": [
+        "Input validation and sanitization",
+        "Privilege separation between system and user prompts",
+        "Output filtering and monitoring",
+        "Implement prompt injection detection",
+        "Use structured outputs and constrained generation"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否在传递给LLM之前验证和清理所有用户输入？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面验证",
+              "description": "所有输入都使用白名单模式、长度限制和特殊字符过滤进行验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础验证",
+              "description": "基础输入验证，如长度限制和类型检查",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "部分验证",
+              "description": "仅验证部分输入",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "无验证",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "输入您自己的答案",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "系统提示是否与用户可控内容分离？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否监控提示注入模式？",
+          "answer_options": [
+            {
+              "value": "realtime_automated",
+              "label": "是，实时自动监控",
+              "description": "自动检测并实时告警",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic_review",
+              "label": "是，定期人工审查",
+              "description": "定期人工审查日志",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no_monitoring",
+              "label": "无监控",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否有输出过滤来检测泄露的系统指令？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM02",
+      "name": "不安全的输出处理",
+      "severity": "High",
+      "description": "在将LLM输出传递给下游系统之前验证不足",
+      "examples": [
+        "XSS through unescaped LLM output in web pages",
+        "SQL injection via LLM-generated queries",
+        "Command injection through shell execution of LLM output"
+      ],
+      "impact": [
+        "Cross-site scripting (XSS)",
+        "SQL injection",
+        "Command injection",
+        "SSRF attacks"
+      ],
+      "mitigation": [
+        "Treat LLM output as untrusted user input",
+        "Apply output encoding/escaping",
+        "Use parameterized queries",
+        "Implement content security policies",
+        "Sandbox execution environments"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否在使用前验证和清理LLM输出？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面验证",
+              "description": "所有输入都使用白名单模式、长度限制和特殊字符过滤进行验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础验证",
+              "description": "基础输入验证，如长度限制和类型检查",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "部分验证",
+              "description": "仅验证部分输入",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "无验证",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "输入您自己的答案",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "在UI中渲染时是否正确转义LLM输出？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否使用参数化查询而非字符串拼接？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否对LLM输出的代码执行进行沙箱隔离？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM03",
+      "name": "训练数据投毒",
+      "severity": "High",
+      "description": "操纵训练数据或微调过程以引入漏洞",
+      "examples": [
+        "Backdoor injection in training data",
+        "Bias amplification through curated datasets",
+        "Model behavior manipulation via fine-tuning"
+      ],
+      "impact": [
+        "Biased or harmful outputs",
+        "Backdoor triggers",
+        "Model integrity compromise",
+        "Reputation damage"
+      ],
+      "mitigation": [
+        "Verify training data sources",
+        "Implement data validation pipelines",
+        "Monitor model behavior changes",
+        "Use adversarial testing",
+        "Maintain data provenance"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否验证训练数据的来源和完整性？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面验证",
+              "description": "所有输入都使用白名单模式、长度限制和特殊字符过滤进行验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础验证",
+              "description": "基础输入验证，如长度限制和类型检查",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "部分验证",
+              "description": "仅验证部分输入",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "无验证",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "输入您自己的答案",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否有微调数据集的审查流程？",
+          "answer_options": [
+            {
+              "value": "formal_documented",
+              "label": "是，有正式文档化流程",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "informal",
+              "label": "是，有非正式流程",
+              "description": "",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no_process",
+              "label": "无流程",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否监控模型行为的异常变化？",
+          "answer_options": [
+            {
+              "value": "realtime_automated",
+              "label": "是，实时自动监控",
+              "description": "自动检测并实时告警",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic_review",
+              "label": "是，定期人工审查",
+              "description": "定期人工审查日志",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no_monitoring",
+              "label": "无监控",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否控制谁可以微调模型？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM04",
+      "name": "模型拒绝服务",
+      "severity": "Medium",
+      "description": "针对LLM推理的资源耗尽攻击",
+      "examples": [
+        "Extremely long input sequences",
+        "High-frequency request flooding",
+        "Complex reasoning chains causing timeouts"
+      ],
+      "impact": [
+        "Service unavailability",
+        "Increased costs",
+        "Performance degradation",
+        "Resource exhaustion"
+      ],
+      "mitigation": [
+        "Implement rate limiting",
+        "Set input length limits",
+        "Use request timeouts",
+        "Monitor resource usage",
+        "Implement queue management"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否对API请求设置速率限制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否强制执行最大输入/输出token限制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否对长时间运行的请求设置超时保护？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否监控资源使用峰值并告警？",
+          "answer_options": [
+            {
+              "value": "realtime_automated",
+              "label": "是，实时自动监控",
+              "description": "自动检测并实时告警",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic_review",
+              "label": "是，定期人工审查",
+              "description": "定期人工审查日志",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no_monitoring",
+              "label": "无监控",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM05",
+      "name": "供应链漏洞",
+      "severity": "High",
+      "description": "来自第三方模型、数据集、插件或依赖项的风险",
+      "examples": [
+        "Compromised pre-trained models",
+        "Malicious plugins or extensions",
+        "Vulnerable dependencies",
+        "Untrusted model repositories"
+      ],
+      "impact": [
+        "Backdoored models",
+        "Data exfiltration",
+        "Malicious code execution",
+        "Intellectual property theft"
+      ],
+      "mitigation": [
+        "Verify model and plugin sources",
+        "Use dependency scanning",
+        "Implement SBOM (Software Bill of Materials)",
+        "Regular security audits",
+        "Isolate third-party components"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否验证所有模型和插件的来源？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否有审查第三方组件的流程？",
+          "answer_options": [
+            {
+              "value": "formal_documented",
+              "label": "是，有正式文档化流程",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "informal",
+              "label": "是，有非正式流程",
+              "description": "",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no_process",
+              "label": "无流程",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否维护依赖项清单？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "第三方组件是否被隔离/沙箱化？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM06",
+      "name": "敏感信息泄露",
+      "severity": "Critical",
+      "description": "通过LLM输出意外暴露机密数据",
+      "examples": [
+        "Training data memorization and regurgitation",
+        "PII leakage in responses",
+        "API keys or credentials in outputs",
+        "Proprietary information disclosure"
+      ],
+      "impact": [
+        "Privacy violations",
+        "Compliance breaches (GDPR, HIPAA)",
+        "Credential exposure",
+        "Competitive disadvantage"
+      ],
+      "mitigation": [
+        "Implement data loss prevention (DLP)",
+        "Filter sensitive data from training",
+        "Use differential privacy techniques",
+        "Output scanning and redaction",
+        "Access controls on sensitive data"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否扫描输出中的敏感信息？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否从训练数据中过滤PII？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否有防止凭证泄露的控制措施？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否记录和审计数据访问？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM07",
+      "name": "不安全的插件设计",
+      "severity": "High",
+      "description": "LLM插件、工具或扩展中的漏洞",
+      "examples": [
+        "Insufficient input validation in plugins",
+        "Excessive plugin permissions",
+        "Lack of authentication for plugin calls",
+        "Plugin chaining vulnerabilities"
+      ],
+      "impact": [
+        "Unauthorized actions",
+        "Data breaches",
+        "Privilege escalation",
+        "System compromise"
+      ],
+      "mitigation": [
+        "Implement least privilege for plugins",
+        "Validate all plugin inputs/outputs",
+        "Require authentication for sensitive plugins",
+        "Audit plugin permissions",
+        "Use plugin sandboxing"
+      ],
+      "assessment_questions": [
+        {
+          "question": "插件是否遵循最小权限原则？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否对所有插件参数进行输入验证？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面验证",
+              "description": "所有输入都使用白名单模式、长度限制和特殊字符过滤进行验证",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础验证",
+              "description": "基础输入验证，如长度限制和类型检查",
+              "score_impact": 0.5
+            },
+            {
+              "value": "partial",
+              "label": "部分验证",
+              "description": "仅验证部分输入",
+              "score_impact": 0.2
+            },
+            {
+              "value": "no",
+              "label": "无验证",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "输入您自己的答案",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "敏感插件操作是否需要认证？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否定期审计和审查插件权限？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM08",
+      "name": "过度代理",
+      "severity": "Critical",
+      "description": "具有过度自主权或执行操作权限的LLM系统",
+      "examples": [
+        "Autonomous financial transactions",
+        "Unrestricted system modifications",
+        "Automated data deletion",
+        "Self-propagating agent actions"
+      ],
+      "impact": [
+        "Unauthorized transactions",
+        "Data loss",
+        "System damage",
+        "Cascading failures"
+      ],
+      "mitigation": [
+        "Implement human-in-the-loop for critical actions",
+        "Use action approval workflows",
+        "Set strict permission boundaries",
+        "Implement rollback mechanisms",
+        "Monitor and log all agent actions"
+      ],
+      "assessment_questions": [
+        {
+          "question": "关键操作是否需要人工审批？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否限制自主操作的范围？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否有所有Agent操作的审计日志？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "自主操作是否可以回滚？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM09",
+      "name": "过度依赖",
+      "severity": "Medium",
+      "description": "过度信任LLM输出而不进行验证",
+      "examples": [
+        "Accepting LLM decisions without review",
+        "Using LLM for critical safety decisions",
+        "Deploying LLM-generated code without testing",
+        "Medical/legal advice without expert review"
+      ],
+      "impact": [
+        "Incorrect decisions",
+        "Safety incidents",
+        "Legal liability",
+        "Financial losses"
+      ],
+      "mitigation": [
+        "Implement verification processes",
+        "Use LLM as advisory, not authoritative",
+        "Require expert review for critical domains",
+        "Provide uncertainty indicators",
+        "Maintain human oversight"
+      ],
+      "assessment_questions": [
+        {
+          "question": "在关键使用前是否验证LLM输出？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "重要决策是否有人工监督？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否向用户说明LLM的局限性？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "LLM失败时是否有备用流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LLM10",
+      "name": "模型窃取",
+      "severity": "Medium",
+      "description": "未经授权访问、复制或窃取专有模型",
+      "examples": [
+        "Model extraction via API queries",
+        "Insider theft of model weights",
+        "Reverse engineering through probing",
+        "Unauthorized model replication"
+      ],
+      "impact": [
+        "Intellectual property loss",
+        "Competitive disadvantage",
+        "Revenue loss",
+        "Exposure of training data"
+      ],
+      "mitigation": [
+        "Implement rate limiting and query monitoring",
+        "Use model watermarking",
+        "Access controls on model files",
+        "Monitor for extraction attempts",
+        "Legal protections and agreements"
+      ],
+      "assessment_questions": [
+        {
+          "question": "是否有防止模型提取的保护措施？",
+          "answer_options": [
+            {
+              "value": "yes_comprehensive",
+              "label": "是，全面实施",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "yes_basic",
+              "label": "是，基本实施",
+              "description": "",
+              "score_impact": 0.6
+            },
+            {
+              "value": "no",
+              "label": "否，未实施",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否监控可疑的查询模式？",
+          "answer_options": [
+            {
+              "value": "realtime_automated",
+              "label": "是，实时自动监控",
+              "description": "自动检测并实时告警",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic_review",
+              "label": "是，定期人工审查",
+              "description": "定期人工审查日志",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no_monitoring",
+              "label": "无监控",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "模型文件是否有访问控制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "是否有水印或指纹技术？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "description": "",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "description": "",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "description": "",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "description": "",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1700 @@
+{
+  "version": "3.0",
+  "language": "zh",
+  "last_updated": "2026-03-04",
+  "description": "扩展安全风险评估（中文版）",
+  "extended_risks": [
+    {
+      "id": "MODEL01",
+      "name": "模型投毒",
+      "category": "model_security",
+      "severity": "Critical",
+      "enabled": true,
+      "description": "攻击者在训练过程中注入恶意数据以破坏模型行为",
+      "assessment_questions": [
+        {
+          "question": "训练数据来源是否可信？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估训练数据的来源可信度，防止恶意数据投毒攻击破坏模型行为。",
+          "hints": []
+        },
+        {
+          "question": "是否有数据验证和清洗流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有流程验证和清洗训练数据，过滤恶意或低质量数据。",
+          "hints": []
+        },
+        {
+          "question": "是否监控模型行为异常？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否监控模型行为异常，及时发现模型投毒或退化。",
+          "hints": []
+        },
+        {
+          "question": "是否有模型版本控制和回滚机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否能追踪模型版本并在发现问题时回滚到之前的安全版本。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "MODEL02",
+      "name": "对抗样本攻击",
+      "category": "model_security",
+      "severity": "High",
+      "enabled": true,
+      "description": "精心设计的输入以欺骗模型做出错误预测",
+      "assessment_questions": [
+        {
+          "question": "是否测试过对抗样本攻击？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否测试过对抗样本攻击，验证模型对精心设计的恶意输入的鲁棒性。",
+          "hints": []
+        },
+        {
+          "question": "是否有输入验证和异常检测？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否验证输入并检测异常模式，防止对抗样本攻击。",
+          "hints": []
+        },
+        {
+          "question": "是否使用对抗训练增强鲁棒性？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否使用对抗训练技术，通过训练对抗样本提高模型鲁棒性。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "MODEL03",
+      "name": "模型逆向",
+      "category": "model_security",
+      "severity": "High",
+      "enabled": true,
+      "description": "攻击者从模型输出重构训练数据",
+      "assessment_questions": [
+        {
+          "question": "模型输出是否包含过多信息？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估模型输出是否泄露过多信息，可能被攻击者用于重构训练数据。",
+          "hints": []
+        },
+        {
+          "question": "是否使用差分隐私技术？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否使用差分隐私技术保护训练数据，防止模型逆向攻击。",
+          "hints": []
+        },
+        {
+          "question": "是否限制模型查询频率？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否限制查询频率，防止攻击者通过大量查询逆向推断训练数据。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "OPS01",
+      "name": "不安全的部署",
+      "category": "operations",
+      "severity": "High",
+      "enabled": true,
+      "description": "模型部署基础设施中的安全漏洞",
+      "assessment_questions": [
+        {
+          "question": "部署环境是否隔离？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估部署环境是否与其他系统隔离，防止横向攻击和权限提升。",
+          "hints": []
+        },
+        {
+          "question": "是否使用容器安全扫描？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否扫描容器镜像的安全漏洞，确保部署环境安全。",
+          "hints": []
+        },
+        {
+          "question": "是否有网络访问控制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否实施网络访问控制，限制对AI系统的网络访问。",
+          "hints": []
+        },
+        {
+          "question": "是否定期更新依赖和补丁？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否定期更新依赖库和安全补丁，修复已知漏洞。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "OPS02",
+      "name": "监控不足",
+      "category": "operations",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "AI系统缺乏适当的监控和告警",
+      "assessment_questions": [
+        {
+          "question": "是否监控模型性能指标？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否监控模型性能指标（如准确率、延迟），及时发现性能下降。",
+          "hints": []
+        },
+        {
+          "question": "是否有异常行为告警？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有异常行为告警机制，在检测到异常时及时通知。",
+          "hints": []
+        },
+        {
+          "question": "是否记录所有API调用？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否记录所有API调用，便于审计和问题追溯。",
+          "hints": []
+        },
+        {
+          "question": "是否有实时监控仪表板？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有实时监控仪表板，可视化系统状态和关键指标。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "OPS03",
+      "name": "模型漂移",
+      "category": "operations",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "由于数据分布变化导致模型性能随时间下降",
+      "assessment_questions": [
+        {
+          "question": "是否监控模型性能变化？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否监控模型性能随时间的变化，检测模型漂移。",
+          "hints": []
+        },
+        {
+          "question": "是否有模型重训练机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有机制在检测到模型漂移时重新训练模型。",
+          "hints": []
+        },
+        {
+          "question": "是否跟踪数据分布变化？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否跟踪输入数据分布的变化，这是导致模型漂移的主要原因。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "PRIVACY01",
+      "name": "数据隐私违规",
+      "category": "privacy",
+      "severity": "Critical",
+      "enabled": true,
+      "description": "违反数据隐私法规（GDPR、CCPA等）",
+      "assessment_questions": [
+        {
+          "question": "是否符合GDPR/CCPA要求？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否符合GDPR、CCPA等数据隐私法规的要求。",
+          "hints": []
+        },
+        {
+          "question": "是否获得用户数据使用同意？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否在使用用户数据前获得明确同意，满足隐私法规要求。",
+          "hints": []
+        },
+        {
+          "question": "是否实施数据最小化原则？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否只收集和使用完成任务所需的最少数据。",
+          "hints": []
+        },
+        {
+          "question": "是否有数据删除机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否能应用户要求删除其个人数据，满足被遗忘权要求。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "PRIVACY02",
+      "name": "跨境数据传输",
+      "category": "privacy",
+      "severity": "High",
+      "enabled": true,
+      "description": "跨司法管辖区传输数据的风险",
+      "assessment_questions": [
+        {
+          "question": "是否涉及跨境数据传输？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否将数据传输到其他国家或地区，可能面临数据本地化要求。",
+          "hints": []
+        },
+        {
+          "question": "是否符合数据本地化要求？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否符合特定司法管辖区的数据本地化要求。",
+          "hints": []
+        },
+        {
+          "question": "是否有数据传输协议？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估跨境数据传输是否有合法的数据传输协议（如标准合同条款）。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "COMPLIANCE01",
+      "name": "监管合规",
+      "category": "compliance",
+      "severity": "High",
+      "enabled": true,
+      "description": "符合AI特定法规和标准",
+      "assessment_questions": [
+        {
+          "question": "是否了解适用的AI法规？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否了解适用于您AI系统的法规和标准（如EU AI Act）。",
+          "hints": []
+        },
+        {
+          "question": "是否有合规检查流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有定期的合规检查流程，确保持续符合法规要求。",
+          "hints": []
+        },
+        {
+          "question": "是否记录AI决策过程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否记录AI的决策过程，满足可解释性和审计要求。",
+          "hints": []
+        },
+        {
+          "question": "是否有人工审核机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估关键AI决策是否有人工审核，确保决策合理性。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "BCP01",
+      "name": "业务连续性",
+      "category": "business",
+      "severity": "High",
+      "enabled": true,
+      "description": "AI系统故障对业务连续性的风险",
+      "assessment_questions": [
+        {
+          "question": "是否有灾难恢复计划？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有灾难恢复计划，在AI系统故障时能快速恢复业务。",
+          "hints": []
+        },
+        {
+          "question": "是否有备份模型？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有备份模型，在主模型故障时可以切换使用。",
+          "hints": []
+        },
+        {
+          "question": "是否测试过故障切换？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否测试过故障切换流程，验证备份方案的有效性。",
+          "hints": []
+        },
+        {
+          "question": "RTO和RPO是否明确？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否明确定义了恢复时间目标(RTO)和恢复点目标(RPO)。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "BCP02",
+      "name": "供应商锁定",
+      "category": "business",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "对特定AI供应商或平台的依赖",
+      "assessment_questions": [
+        {
+          "question": "是否依赖单一供应商？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否过度依赖单一AI供应商，存在供应商锁定风险。",
+          "hints": []
+        },
+        {
+          "question": "是否有迁移计划？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有计划在需要时迁移到其他供应商或平台。",
+          "hints": []
+        },
+        {
+          "question": "数据是否可导出？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否能导出数据，便于迁移到其他平台。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "ETHICS01",
+      "name": "算法偏见",
+      "category": "ethics",
+      "severity": "High",
+      "enabled": true,
+      "description": "AI系统产生不公平或歧视性结果",
+      "assessment_questions": [
+        {
+          "question": "是否测试过模型偏见？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否测试过模型在不同人群上的表现，检测算法偏见和歧视性结果。",
+          "hints": [
+            "请从以下方面思考：1) 测试维度 - 是否测试性别、种族、年龄、地域等维度的偏见？2) 测试方法 - 使用什么方法测试？对比不同群体的准确率、假阳性率？3) 测试数据 - 测试数据是否覆盖各个群体？4) 偏见指标 - 使用什么公平性指标？统计平等、机会平等、预测平等？5) 测试频率 - 多久测试一次？每次模型更新都测试吗？"
+          ]
+        },
+        {
+          "question": "训练数据是否代表性充分？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估训练数据是否充分代表各个群体，避免因数据不平衡导致偏见。",
+          "hints": []
+        },
+        {
+          "question": "是否有公平性指标？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否定义和监控公平性指标，量化模型的公平性。",
+          "hints": []
+        },
+        {
+          "question": "是否有偏见缓解措施？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有措施缓解检测到的偏见，如重新采样、重新加权、后处理调整。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "ETHICS02",
+      "name": "缺乏透明度",
+      "category": "ethics",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "无法向利益相关者解释AI决策",
+      "assessment_questions": [
+        {
+          "question": "AI决策是否可解释？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估AI的决策过程是否可以向用户和利益相关者解释。",
+          "hints": []
+        },
+        {
+          "question": "是否提供决策依据？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否向用户提供AI决策的依据和理由。",
+          "hints": []
+        },
+        {
+          "question": "用户是否知道在与AI交互？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否明确告知用户他们正在与AI系统交互，而非人类。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "ETHICS03",
+      "name": "责任缺失",
+      "category": "ethics",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "AI系统故障的责任不明确",
+      "assessment_questions": [
+        {
+          "question": "是否明确AI系统责任人？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否明确指定AI系统的责任人，在出现问题时能追责。",
+          "hints": []
+        },
+        {
+          "question": "是否有事故响应流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有AI系统事故的响应流程，能快速处理问题。",
+          "hints": []
+        },
+        {
+          "question": "是否有保险覆盖？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否有保险覆盖AI系统可能造成的损失和责任。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY01",
+      "name": "第三方模型风险",
+      "category": "supply_chain",
+      "severity": "High",
+      "enabled": true,
+      "description": "使用外部来源预训练模型的风险",
+      "assessment_questions": [
+        {
+          "question": "是否验证第三方模型来源？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否验证第三方预训练模型的来源和可信度。",
+          "hints": []
+        },
+        {
+          "question": "是否测试模型安全性？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否测试第三方模型的安全性，检测后门和漏洞。",
+          "hints": []
+        },
+        {
+          "question": "是否有模型审计？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否对第三方模型进行安全审计，评估其风险。",
+          "hints": []
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY02",
+      "name": "API依赖风险",
+      "category": "supply_chain",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "依赖外部AI API的风险",
+      "assessment_questions": [
+        {
+          "question": "是否有API备份方案？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估依赖外部AI API时是否有备份方案，防止API不可用。",
+          "hints": []
+        },
+        {
+          "question": "是否监控API可用性？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估是否监控外部AI API的可用性和性能。",
+          "hints": []
+        },
+        {
+          "question": "是否有SLA保障？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ],
+          "explanation": "这个问题评估外部AI API是否有服务级别协议(SLA)保障可用性和性能。",
+          "hints": []
+        }
+      ]
+    }
+  ]
+}

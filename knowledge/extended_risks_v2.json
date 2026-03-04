@@ -1,0 +1,1903 @@
+{
+  "version": "2.0",
+  "last_updated": "2026-03-04",
+  "description": "Extended AI Security Risks with enhanced question format",
+  "extended_risks": [
+    {
+      "id": "MODEL01",
+      "name": "Model Poisoning",
+      "name_zh": "模型投毒",
+      "category": "model_security",
+      "severity": "Critical",
+      "enabled": true,
+      "description": "Adversaries inject malicious data into training process to compromise model behavior",
+      "description_zh": "攻击者在训练过程中注入恶意数据以破坏模型行为",
+      "assessment_questions": [
+        {
+          "question": "Are training data sources trustworthy?",
+          "question_zh": "训练数据来源是否可信？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a data validation and cleaning process?",
+          "question_zh": "是否有数据验证和清洗流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you monitor for abnormal model behavior?",
+          "question_zh": "是否监控模型行为异常？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "label_zh": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "label_zh": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there model version control and rollback mechanism?",
+          "question_zh": "是否有模型版本控制和回滚机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MODEL02",
+      "name": "Adversarial Examples",
+      "name_zh": "对抗样本攻击",
+      "category": "model_security",
+      "severity": "High",
+      "enabled": true,
+      "description": "Crafted inputs designed to fool the model into making incorrect predictions",
+      "description_zh": "精心设计的输入以欺骗模型做出错误预测",
+      "assessment_questions": [
+        {
+          "question": "Have you tested against adversarial examples?",
+          "question_zh": "是否测试过对抗样本攻击？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "label_zh": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "label_zh": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "label_zh": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there input validation and anomaly detection?",
+          "question_zh": "是否有输入验证和异常检测？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you use adversarial training for robustness?",
+          "question_zh": "是否使用对抗训练增强鲁棒性？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MODEL03",
+      "name": "Model Inversion",
+      "name_zh": "模型逆向",
+      "category": "model_security",
+      "severity": "High",
+      "enabled": true,
+      "description": "Attackers reconstruct training data from model outputs",
+      "description_zh": "攻击者从模型输出重构训练数据",
+      "assessment_questions": [
+        {
+          "question": "Do model outputs contain excessive information?",
+          "question_zh": "模型输出是否包含过多信息？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you use differential privacy techniques?",
+          "question_zh": "是否使用差分隐私技术？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are model query rates limited?",
+          "question_zh": "是否限制模型查询频率？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS01",
+      "name": "Insecure Deployment",
+      "name_zh": "不安全的部署",
+      "category": "operations",
+      "severity": "High",
+      "enabled": true,
+      "description": "Security vulnerabilities in model deployment infrastructure",
+      "description_zh": "模型部署基础设施中的安全漏洞",
+      "assessment_questions": [
+        {
+          "question": "Is the deployment environment isolated?",
+          "question_zh": "部署环境是否隔离？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you use container security scanning?",
+          "question_zh": "是否使用容器安全扫描？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there network access control?",
+          "question_zh": "是否有网络访问控制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are dependencies and patches regularly updated?",
+          "question_zh": "是否定期更新依赖和补丁？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS02",
+      "name": "Insufficient Monitoring",
+      "name_zh": "监控不足",
+      "category": "operations",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Lack of proper monitoring and alerting for AI systems",
+      "description_zh": "AI系统缺乏适当的监控和告警",
+      "assessment_questions": [
+        {
+          "question": "Do you monitor model performance metrics?",
+          "question_zh": "是否监控模型性能指标？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "label_zh": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "label_zh": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there alerts for abnormal behavior?",
+          "question_zh": "是否有异常行为告警？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are all API calls logged?",
+          "question_zh": "是否记录所有API调用？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a real-time monitoring dashboard?",
+          "question_zh": "是否有实时监控仪表板？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "label_zh": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "label_zh": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS03",
+      "name": "Model Drift",
+      "name_zh": "模型漂移",
+      "category": "operations",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Model performance degrades over time due to data distribution changes",
+      "description_zh": "由于数据分布变化导致模型性能随时间下降",
+      "assessment_questions": [
+        {
+          "question": "Do you monitor model performance changes?",
+          "question_zh": "是否监控模型性能变化？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "label_zh": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "label_zh": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a model retraining mechanism?",
+          "question_zh": "是否有模型重训练机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you track data distribution changes?",
+          "question_zh": "是否跟踪数据分布变化？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRIVACY01",
+      "name": "Data Privacy Violations",
+      "name_zh": "数据隐私违规",
+      "category": "privacy",
+      "severity": "Critical",
+      "enabled": true,
+      "description": "Violations of data privacy regulations (GDPR, CCPA, etc.)",
+      "description_zh": "违反数据隐私法规（GDPR、CCPA等）",
+      "assessment_questions": [
+        {
+          "question": "Do you comply with GDPR/CCPA requirements?",
+          "question_zh": "是否符合GDPR/CCPA要求？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you obtain user consent for data usage?",
+          "question_zh": "是否获得用户数据使用同意？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you implement data minimization principles?",
+          "question_zh": "是否实施数据最小化原则？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a data deletion mechanism?",
+          "question_zh": "是否有数据删除机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PRIVACY02",
+      "name": "Cross-border Data Transfer",
+      "name_zh": "跨境数据传输",
+      "category": "privacy",
+      "severity": "High",
+      "enabled": true,
+      "description": "Risks associated with transferring data across jurisdictions",
+      "description_zh": "跨司法管辖区传输数据的风险",
+      "assessment_questions": [
+        {
+          "question": "Does it involve cross-border data transfer?",
+          "question_zh": "是否涉及跨境数据传输？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you comply with data localization requirements?",
+          "question_zh": "是否符合数据本地化要求？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there data transfer agreements?",
+          "question_zh": "是否有数据传输协议？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "COMPLIANCE01",
+      "name": "Regulatory Compliance",
+      "name_zh": "监管合规",
+      "category": "compliance",
+      "severity": "High",
+      "enabled": true,
+      "description": "Compliance with AI-specific regulations and standards",
+      "description_zh": "符合AI特定法规和标准",
+      "assessment_questions": [
+        {
+          "question": "Are you aware of applicable AI regulations?",
+          "question_zh": "是否了解适用的AI法规？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a compliance checking process?",
+          "question_zh": "是否有合规检查流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are AI decision processes recorded?",
+          "question_zh": "是否记录AI决策过程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a human review mechanism?",
+          "question_zh": "是否有人工审核机制？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BCP01",
+      "name": "Business Continuity",
+      "name_zh": "业务连续性",
+      "category": "business",
+      "severity": "High",
+      "enabled": true,
+      "description": "Risks to business continuity from AI system failures",
+      "description_zh": "AI系统故障对业务连续性的风险",
+      "assessment_questions": [
+        {
+          "question": "Is there a disaster recovery plan?",
+          "question_zh": "是否有灾难恢复计划？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there backup models?",
+          "question_zh": "是否有备份模型？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Have you tested failover?",
+          "question_zh": "是否测试过故障切换？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "label_zh": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "label_zh": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "label_zh": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are RTO and RPO clearly defined?",
+          "question_zh": "RTO和RPO是否明确？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BCP02",
+      "name": "Vendor Lock-in",
+      "name_zh": "供应商锁定",
+      "category": "business",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Dependency on specific AI vendors or platforms",
+      "description_zh": "对特定AI供应商或平台的依赖",
+      "assessment_questions": [
+        {
+          "question": "Do you depend on a single vendor?",
+          "question_zh": "是否依赖单一供应商？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there a migration plan?",
+          "question_zh": "是否有迁移计划？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is data exportable?",
+          "question_zh": "数据是否可导出？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ETHICS01",
+      "name": "Algorithmic Bias",
+      "name_zh": "算法偏见",
+      "category": "ethics",
+      "severity": "High",
+      "enabled": true,
+      "description": "Unfair or discriminatory outcomes from AI systems",
+      "description_zh": "AI系统产生不公平或歧视性结果",
+      "assessment_questions": [
+        {
+          "question": "Have you tested for model bias?",
+          "question_zh": "是否测试过模型偏见？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "label_zh": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "label_zh": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "label_zh": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is training data sufficiently representative?",
+          "question_zh": "训练数据是否代表性充分？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there fairness metrics?",
+          "question_zh": "是否有公平性指标？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there bias mitigation measures?",
+          "question_zh": "是否有偏见缓解措施？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ETHICS02",
+      "name": "Lack of Transparency",
+      "name_zh": "缺乏透明度",
+      "category": "ethics",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Inability to explain AI decisions to stakeholders",
+      "description_zh": "无法向利益相关者解释AI决策",
+      "assessment_questions": [
+        {
+          "question": "Are AI decisions explainable?",
+          "question_zh": "AI决策是否可解释？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are decision rationales provided?",
+          "question_zh": "是否提供决策依据？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do users know they're interacting with AI?",
+          "question_zh": "用户是否知道在与AI交互？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ETHICS03",
+      "name": "Accountability Gap",
+      "name_zh": "责任缺失",
+      "category": "ethics",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Unclear responsibility for AI system failures",
+      "description_zh": "AI系统故障的责任不明确",
+      "assessment_questions": [
+        {
+          "question": "Is AI system accountability clearly defined?",
+          "question_zh": "是否明确AI系统责任人？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there an incident response process?",
+          "question_zh": "是否有事故响应流程？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there insurance coverage?",
+          "question_zh": "是否有保险覆盖？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY01",
+      "name": "Third-party Model Risks",
+      "name_zh": "第三方模型风险",
+      "category": "supply_chain",
+      "severity": "High",
+      "enabled": true,
+      "description": "Risks from using pre-trained models from external sources",
+      "description_zh": "使用外部来源预训练模型的风险",
+      "assessment_questions": [
+        {
+          "question": "Do you verify third-party model sources?",
+          "question_zh": "是否验证第三方模型来源？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you test model security?",
+          "question_zh": "是否测试模型安全性？",
+          "answer_options": [
+            {
+              "value": "comprehensive",
+              "label": "Yes, comprehensive testing",
+              "label_zh": "是，全面测试",
+              "score_impact": 1.0
+            },
+            {
+              "value": "basic",
+              "label": "Yes, basic testing",
+              "label_zh": "是，基础测试",
+              "score_impact": 0.5
+            },
+            {
+              "value": "no",
+              "label": "No testing",
+              "label_zh": "无测试",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Is there model auditing?",
+          "question_zh": "是否有模型审计？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUPPLY02",
+      "name": "API Dependency Risks",
+      "name_zh": "API依赖风险",
+      "category": "supply_chain",
+      "severity": "Medium",
+      "enabled": true,
+      "description": "Risks from depending on external AI APIs",
+      "description_zh": "依赖外部AI API的风险",
+      "assessment_questions": [
+        {
+          "question": "Is there an API backup plan?",
+          "question_zh": "是否有API备份方案？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Do you monitor API availability?",
+          "question_zh": "是否监控API可用性？",
+          "answer_options": [
+            {
+              "value": "realtime",
+              "label": "Yes, real-time",
+              "label_zh": "是，实时",
+              "score_impact": 1.0
+            },
+            {
+              "value": "periodic",
+              "label": "Yes, periodic",
+              "label_zh": "是，定期",
+              "score_impact": 0.4
+            },
+            {
+              "value": "no",
+              "label": "No monitoring",
+              "label_zh": "无监控",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        },
+        {
+          "question": "Are there SLA guarantees?",
+          "question_zh": "是否有SLA保障？",
+          "answer_options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "label_zh": "是",
+              "score_impact": 1.0
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "label_zh": "否",
+              "score_impact": -1.0
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown",
+              "label_zh": "不确定",
+              "score_impact": -0.5
+            },
+            {
+              "value": "custom",
+              "label": "Custom input...",
+              "label_zh": "自定义输入...",
+              "score_impact": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
