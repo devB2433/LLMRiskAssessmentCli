@@ -76,5 +76,8 @@ config.yaml
 custom_risks.yaml
 !custom_risks.example.yaml
 
+# Documentation (development notes)
+doc/
+
 # Claude Code
 .claude/
